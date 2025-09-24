@@ -55,29 +55,58 @@ class _CounterWidgetState extends State<CounterWidget> {
             activeColor: Colors.blue,
             inactiveColor: Colors.red,
           ),
-          ElevatedButton(
-            style: ButtonStyle(
-              shape: WidgetStateProperty.all<CircleBorder>(
-                const CircleBorder(
-                  side: BorderSide(color: Colors.grey, width: 4.0),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              ElevatedButton(
+                style: ButtonStyle(
+                  shape: WidgetStateProperty.all<CircleBorder>(
+                    const CircleBorder(
+                      side: BorderSide(color: Colors.grey, width: 4.0),
+                    ),
+                  ),
+                  backgroundColor: WidgetStateProperty.all<Color>(
+                    Colors.lightGreen,
+                  ),
+                  foregroundColor: WidgetStateProperty.all<Color>(Colors.black),
+                  padding: WidgetStateProperty.all<EdgeInsetsGeometry>(
+                    const EdgeInsets.all(20),
+                  ),
                 ),
+                onPressed: () {
+                  if (_counter < 100) {
+                    setState(() {
+                      _counter += 1;
+                    });
+                  }
+                },
+                child: Text('Ignite'),
               ),
-              backgroundColor: WidgetStateProperty.all<Color>(
-                Colors.lightGreen,
+              ElevatedButton(
+                style: ButtonStyle(
+                  shape: WidgetStateProperty.all<CircleBorder>(
+                    const CircleBorder(
+                      side: BorderSide(color: Colors.grey, width: 4.0),
+                    ),
+                  ),
+                  backgroundColor: WidgetStateProperty.all<Color>(
+                    Colors.orange,
+                  ),
+                  foregroundColor: WidgetStateProperty.all<Color>(Colors.black),
+                  padding: WidgetStateProperty.all<EdgeInsetsGeometry>(
+                    const EdgeInsets.all(20),
+                  ),
+                ),
+                onPressed: () {
+                  if (_counter > 0) {
+                    setState(() {
+                      _counter -= 1;
+                    });
+                  }
+                },
+                child: Text('Abort'),
               ),
-              foregroundColor: WidgetStateProperty.all<Color>(Colors.black),
-              padding: WidgetStateProperty.all<EdgeInsetsGeometry>(
-                const EdgeInsets.all(20),
-              ),
-            ),
-            onPressed: () {
-              if (_counter < 100) {
-                setState(() {
-                  _counter += 1;
-                });
-              }
-            },
-            child: Text('Ignite'),
+            ],
           ),
         ],
       ),
