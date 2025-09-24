@@ -25,6 +25,17 @@ class CounterWidget extends StatefulWidget {
 class _CounterWidgetState extends State<CounterWidget> {
   //set counter value
   int _counter = 0;
+
+  Color _updateCountColor() {
+    if (_counter > 50) {
+      return Colors.green;
+    } else if (_counter >= 1 && _counter <= 50) {
+      return Colors.yellow;
+    } else {
+      return Colors.red;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -39,7 +50,7 @@ class _CounterWidgetState extends State<CounterWidget> {
               child: Text(
                 //to displays current number
                 '$_counter',
-                style: TextStyle(fontSize: 50.0),
+                style: TextStyle(fontSize: 50.0, color: _updateCountColor()),
               ),
             ),
           ),
