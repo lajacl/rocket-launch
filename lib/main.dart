@@ -55,6 +55,7 @@ class _CounterWidgetState extends State<CounterWidget> {
             activeColor: Colors.blue,
             inactiveColor: Colors.red,
           ),
+          SizedBox(height: 50.0),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
@@ -107,6 +108,23 @@ class _CounterWidgetState extends State<CounterWidget> {
                 child: Text('Abort'),
               ),
             ],
+          ),
+          SizedBox(height: 50.0),
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(0.0),
+              ),
+              backgroundColor: Colors.red,
+              foregroundColor: Colors.black,
+              minimumSize: Size(75, 75),
+            ),
+            onPressed: () {
+              setState(() {
+                _counter = 0;
+              });
+            },
+            child: Text('Reset'),
           ),
         ],
       ),
