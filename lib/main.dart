@@ -44,6 +44,12 @@ class _CounterWidgetState extends State<CounterWidget> {
       body: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
+          if (_counter == 100)
+            Text(
+              'LIFTOFF!',
+              style: TextStyle(fontSize: 75.0, fontWeight: FontWeight.bold),
+            ),
+          SizedBox(height: 50),
           Center(
             child: Container(
               color: Colors.blue,
