@@ -96,6 +96,20 @@ class _CounterWidgetState extends State<CounterWidget> {
                     setState(() {
                       _counter += 1;
                     });
+                    if (_counter == 100) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(Icons.rocket_launch, color: Colors.white),
+                              SizedBox(width: 20.0),
+                              Text('Rocket Successfully Lauched!'),
+                            ],
+                          ),
+                        ),
+                      );
+                    }
                   }
                 },
                 child: Text('Ignite'),
