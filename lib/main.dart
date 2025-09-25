@@ -28,7 +28,7 @@ class _CounterWidgetState extends State<CounterWidget> {
 
   Color _updateCountColor() {
     if (_counter > 50) {
-      return Colors.green;
+      return Colors.lightGreen;
     } else if (_counter >= 1 && _counter <= 50) {
       return Colors.yellow;
     } else {
@@ -88,7 +88,7 @@ class _CounterWidgetState extends State<CounterWidget> {
                   ),
                   foregroundColor: WidgetStateProperty.all<Color>(Colors.black),
                   padding: WidgetStateProperty.all<EdgeInsetsGeometry>(
-                    const EdgeInsets.all(20),
+                    const EdgeInsets.all(40),
                   ),
                 ),
                 onPressed: () {
@@ -112,7 +112,7 @@ class _CounterWidgetState extends State<CounterWidget> {
                     }
                   }
                 },
-                child: Text('Ignite'),
+                child: Text('Ignite', style: TextStyle(fontSize: 30)),
               ),
               ElevatedButton(
                 style: ButtonStyle(
@@ -126,7 +126,7 @@ class _CounterWidgetState extends State<CounterWidget> {
                   ),
                   foregroundColor: WidgetStateProperty.all<Color>(Colors.black),
                   padding: WidgetStateProperty.all<EdgeInsetsGeometry>(
-                    const EdgeInsets.all(20),
+                    const EdgeInsets.all(40),
                   ),
                 ),
                 onPressed: () {
@@ -136,7 +136,7 @@ class _CounterWidgetState extends State<CounterWidget> {
                     });
                   }
                 },
-                child: Text('Abort'),
+                child: Text('Abort', style: TextStyle(fontSize: 30)),
               ),
             ],
           ),
@@ -148,14 +148,14 @@ class _CounterWidgetState extends State<CounterWidget> {
               ),
               backgroundColor: Colors.red,
               foregroundColor: Colors.black,
-              minimumSize: Size(75, 75),
+              minimumSize: Size(100, 100),
             ),
             onPressed: () {
               setState(() {
                 _counter = 0;
               });
             },
-            child: Text('Reset'),
+            child: Text('Reset', style: TextStyle(fontSize: 20)),
           ),
         ],
       ),
